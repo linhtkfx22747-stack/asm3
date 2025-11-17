@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Văn A - Full Stack Developer CV (Bootstrap 5.0)</title>
+    <!-- 1. Cài đặt Bootstrap 5.0 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Tải Font Awesome cho Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- 2. Mô phỏng 3 file CSS (Laptop, Tablet, Mobile) bằng Media Queries -->
+    <style>
+        /* CSS CHUNG (MOBILE/DEFAULT) - Mô phỏng file mobile.css */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #4b5563; 
+        }
+
+        .section-box {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.75rem; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); 
+        }
+
+        .text-teal { color: #0d9488; }
+        .bg-teal { background-color: #0d9488; }
+
+        /* Avatar cá nhân trên Navbar (Mobile: Ẩn) */
+        .avatar {
+            display: none;
+        }
+
+        /* Danh sách chi tiết công việc */
+        .job-detail-list {
+            list-style: none;
+            padding-left: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .job-detail-list li::before {
+            content: "•";
+            color: #0d9488;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* Thanh tiến trình kỹ năng */
+        .skill-bar {
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-top: 0.25rem;
+        }
+
+        .skill-level {
+            height: 100%;
+            background-color: #0d9488;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Sở thích */
+        .hobby-icon-circle {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            border: 1px solid #d1d5db;
+            color: #0d9488;
+            font-size: 1.25rem;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        
+        /* --- CSS CHO CHỨC NĂNG ẨN/HIỆN THÔNG TIN --- */
+        .view-more-content {
+            display: none; /* Mặc định ẩn nội dung chi tiết */
+        }
+
+        .icon-expand {
+            transition: transform 0.3s;
+        }
+
+        .expanded .view-more-content {
+            display: block;
+        }
+
+        .expanded .icon-expand {
+            transform: rotate(90deg); /* Xoay icon khi mở rộng */
+        }
+        
+        /* ẨN THÔNG TIN CÁ NHÂN */
+        #personal-info-details, #contact-form-container {
+             display: none; /* Mặc định ẩn chi tiết liên hệ và form */
+        }
+        
+        #personal-info-details.show {
+            display: block; /* Hiện chi tiết khi email hợp lệ */
+        }
+        
+        #contact-form-container.show {
+            display: block; /* Hiện form khi chưa nhập email */
+        }
+        
+        /* --- MEDIA QUERY: TABLET (>= 768px) --- Mô phỏng file tablet.css */
+        @media (min-width: 768px) { 
+            .info-grid {
+                /* Mục tiêu & Cá nhân chia 2 cột */
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                display: grid; 
+                gap: 1.5rem;
+            }
+            .career-item {
+                /* Các mục nghề nghiệp chia 2 cột trên tablet */
+                flex: 0 0 auto;
+                width: 50%; 
+            }
+            .project-card-image {
+                height: 200px;
+                width: 100%;
+                object-fit: cover;
+            }
+        }
+
+        /* --- MEDIA QUERY: LAPTOP (>= 992px) --- Mô phỏng file laptop.css */
+        @media (min-width: 992px) { 
+            /* Avatar cá nhân trên Navbar (Desktop: Hiện) */
+            .avatar {
+                position: absolute;
+                top: -50px; 
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100px;
+                height: 100px;
+                border-radius: 50%;
+                border: 6px solid white;
+                box-shadow: 0 0 0 2px #d1d5db;
+                object-fit: cover;
+                z-index: 10;
+                display: block;
+            }
+            
+            .career-item {
+                /* Các mục nghề nghiệp chia 3 cột trên laptop */
+                flex: 0 0 auto;
+                width: 33.333333%; 
+            }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="56">
+
+    <!-- PHẦN BANNER -->
+    <header class="position-relative" style="height: 384px; overflow: hidden;">
+        <!-- ĐÃ CHÈN FILE banner.jpg CHO BANNER BACKGROUND -->
+        <img src="images/banner.jpg"
+             alt="Banner Background"
+             class="position-absolute w-100 h-100 object-cover" style="top: 0; left: 0;">
+
+        <div class="position-absolute w-100 h-100 bg-dark bg-opacity-50 d-flex flex-column justify-content-center align-items-center text-white">
+            <h1 class="display-5 fw-bold mb-2 text-center">Nguyễn Văn A</h1>
+            <p class="fs-5 fw-normal opacity-90">Full Stack Developer</p>
+        </div>
+    </header>
+
+    <!-- PHẦN NAVBAR (MENU) - Tiêu chí 3 -->
+    <nav id="navbar" class="bg-white shadow sticky-top z-index-10 position-relative">
+        <!-- AVATAR CÁ NHÂN -->
+        <!-- ĐÃ CHÈN FILE default-avatar.webp CHO AVATAR -->
+        <img src="images/default-avatar.webp"
+             alt="Ảnh cá nhân"
+             onerror="this.onerror=null;this.src='https://placehold.co/100x100/e0f2f1/0d9488?text=AV';"
+             class="avatar"> 
+
+        <div class="container px-4">
+            <div class="d-flex flex-column flex-md-row justify-content-center align-items-center py-2 text-secondary">
+                <a href="#info-section" class="navbar-item nav-link p-3 d-flex align-items-center space-x-2 border-bottom border-transparent active" data-bs-toggle="pill">
+                    <i class="fas fa-user-circle me-2"></i>
+                    <span>THÔNG TIN</span>
+                </a>
+                <a href="#career-section" class="navbar-item nav-link p-3 d-flex align-items-center space-x-2 border-bottom border-transparent" data-bs-toggle="pill">
+                    <i class="fas fa-list-alt me-2"></i>
+                    <span>LÝ LỊCH</span>
+                </a>
+                <!-- Tên ở giữa, dùng để căn chỉnh trên desktop -->
+                <span class="d-none d-md-block mx-5 py-2 fs-4 fw-bold text-teal" style="width: 128px; text-align: center;"></span>
+                <a href="#certificate-section" class="navbar-item nav-link p-3 d-flex align-items-center space-x-2 border-bottom border-transparent" data-bs-toggle="pill">
+                    <i class="fas fa-certificate me-2"></i>
+                    <span>CHỨNG CHỈ</span>
+                </a>
+                <a href="#project-section" class="navbar-item nav-link p-3 d-flex align-items-center space-x-2 border-bottom border-transparent" data-bs-toggle="pill">
+                    <i class="fas fa-project-diagram me-2"></i>
+                    <span>DỰ ÁN</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="container px-4 py-5 space-y-5">
+
+        <!-- PHẦN 1: MỤC TIÊU NGHỀ NGHIỆP & THÔNG TIN CÁ NHÂN - Tiêu chí 4 -->
+        <section id="info-section" class="section-box mt-5">
+            <div class="info-grid">
+                <!-- Mục tiêu nghề nghiệp -->
+                <div class="p-3 border-end border-md-0 border-gray-100">
+                    <h2 class="fs-4 fw-semibold mb-3 text-gray-800 border-bottom pb-2">Mục tiêu nghề nghiệp</h2>
+                    <p class="text-sm">
+                        Là một sinh viên đã hoàn thành chương trình chứng chỉ Doanh nghiệp của FUNIX. Em mong muốn mình sẽ được làm việc với vị trí Fullstack Developer, có thể vận dụng những kiến thức đã được trau dồi và không ngừng học hỏi để phát triển bản thân, cũng như hoàn thành tốt công việc được giao.
+                    </p>
+                </div>
+
+                <!-- Thông tin cá nhân -->
+                <div class="p-3">
+                    <h2 class="fs-4 fw-semibold mb-3 text-gray-800 border-bottom pb-2">Thông tin cá nhân</h2>
+                    
+                    <!-- Form kiểm tra Email (Mặc định hiển thị) - Tiêu chí 9 -->
+                    <div id="contact-form-container" class="show">
+                        <form id="email-form" class="mt-3">
+                            <div class="mb-3">
+                                <input type="email" id="email-input" class="form-control" placeholder="Nhập email để xem thông tin cá nhân" required>
+                                <div id="email-error" class="form-text text-danger" style="display: none;">Email không hợp lệ. Vui lòng nhập đúng định dạng.</div>
+                            </div>
+                            <button type="submit" class="btn bg-teal text-white">Xác nhận</button>
+                        </form>
+                    </div>
+
+                    <!-- Chi tiết thông tin cá nhân (Mặc định ẩn) -->
+                    <div id="personal-info-details">
+                        <ul class="list-unstyled space-y-2 text-sm">
+                            <li><span class="fw-medium text-gray-700">Giới tính:</span> Nam</li>
+                            <li><span class="fw-medium text-gray-700">Ngày sinh:</span> 19/05/2000</li>
+                            <li><span class="fw-medium text-gray-700">Điện thoại:</span> <span id="phone-number">(+84) 912389xxx</span></li>
+                            <li><span class="fw-medium text-gray-700">Email:</span> <span id="personal-email">anhnvfx@fpt.edu.vn</span></li>
+                            <li><span class="fw-medium text-gray-700">Địa chỉ:</span> <span id="personal-address">Số 10, đường D5, Hà Nội</span></li>
+                            <li><span class="fw-medium text-gray-700">Website:</span> https://abc.tech</li>
+                        </ul>
+                        <div class="d-flex space-x-3 mt-4 fs-5">
+                            <!-- Icon mạng xã hội theo mẫu -->
+                            <a href="#" class="text-primary hover-text-blue-800"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-primary hover-text-blue-900"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="text-secondary hover-text-black"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN 2: THÔNG TIN NGHỀ NGHIỆP - Tiêu chí 5 và 10 -->
+        <section id="career-section">
+            <h2 class="fs-3 fw-bold text-gray-800 mb-4">Thông tin nghề nghiệp</h2>
+
+            <div class="d-flex flex-wrap">
+                <!-- Cột 1: Kinh nghiệm (Hàng 1) -->
+                <div class="career-item p-3">
+                    <div class="section-box h-100" id="exp-box">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="fs-5 fw-semibold text-gray-800">Kinh nghiệm</h3>
+                            <i class="fas fa-briefcase text-teal fs-4 opacity-50"></i>
+                        </div>
+
+                        <!-- Button ẩn/hiện -->
+                        <div class="d-flex justify-content-end mb-2">
+                             <button class="btn btn-sm btn-outline-secondary toggle-btn" data-target="exp-box-content">
+                                <i class="fas fa-caret-right icon-expand"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Nội dung chi tiết (Mặc định ẩn) -->
+                        <div class="view-more-content" id="exp-box-content">
+                            <!-- Công ty Y -->
+                            <div class="mb-4 border-bottom pb-3">
+                                <p class="fw-bold text-gray-700">Full Stack Developer - Công ty Y</p>
+                                <div class="d-flex align-items-center text-sm text-secondary my-1">
+                                    <span>05/2022 - </span>
+                                    <span class="ms-2 px-2 py-0.5 bg-teal text-white rounded-pill text-xs fw-medium">Hiện tại</span>
+                                </div>
+                                <ul class="job-detail-list text-sm">
+                                    <li>Xây dựng, phát triển Website dựa trên thiết kế và yêu cầu đã có.</li>
+                                    <li>Phân tích và thiết kế Database, sử dụng các hệ quản trị CSDL, SQL Server, NoSQL, ... và viết được các câu truy vấn.</li>
+                                    <li>Sử dụng ngôn ngữ server side (Python, Java, ...) để xây dựng các Web Service.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Công ty X -->
+                            <div class="mb-2">
+                                <p class="fw-bold text-gray-700">Web Designer - Công ty X</p>
+                                <p class="text-sm text-secondary my-1">06/2021 - 04/2022</p>
+                                <ul class="job-detail-list text-sm">
+                                    <li>Thiết kế Website dự trên yêu cầu của khách hàng.</li>
+                                    <li>Sử dụng các công cụ: Figma, Canva, PTS.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột 2: Học vấn (Hàng 1) -->
+                <div class="career-item p-3">
+                    <div class="section-box h-100" id="edu-box">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="fs-5 fw-semibold text-gray-800">Học vấn</h3>
+                            <i class="fas fa-pencil-alt text-teal fs-4 opacity-50"></i>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end mb-2">
+                             <button class="btn btn-sm btn-outline-secondary toggle-btn" data-target="edu-box-content">
+                                <i class="fas fa-caret-right icon-expand"></i>
+                            </button>
+                        </div>
+
+                        <!-- Nội dung chi tiết (Mặc định ẩn) -->
+                        <div class="view-more-content" id="edu-box-content">
+                            <!-- FUNIX -->
+                            <div class="mb-4 border-bottom pb-3">
+                                <p class="fw-bold text-gray-700">FUNIX</p>
+                                <p class="text-sm text-secondary my-1">06/2021 - 05/2022</p>
+                                <ul class="job-detail-list text-sm">
+                                    <li>Tốt nghiệp chứng chỉ doanh nghiệp nhánh Fullstack.</li>
+                                    <li>GPA: 9 / 10</li>
+                                </ul>
+                            </div>
+
+                            <!-- Cử nhân - ĐH FPT -->
+                            <div class="mb-4 border-bottom pb-3">
+                                <p class="fw-bold text-gray-700">Cử nhân - ĐH FPT</p>
+                                <p class="text-sm text-secondary my-1">08/2016 - 07/2019</p>
+                                <ul class="job-detail-list text-sm">
+                                    <li>Chuyên ngành: Kỹ thuật phần mềm.</li>
+                                    <li>GPA: 3.2 / 4</li>
+                                </ul>
+                            </div>
+
+                            <!-- Đại học Hà Nội -->
+                            <div class="mb-2">
+                                <p class="fw-bold text-gray-700">Đại học Hà Nội</p>
+                                <p class="text-sm text-secondary my-1">08/2016 - 02/2018</p>
+                                <ul class="job-detail-list text-sm">
+                                    <li>Hệ từ xa, Chuyên ngành: Ngôn ngữ Nhật</li>
+                                    <li>GPA: 2.8 / 4</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột 3: Hoạt động (Hàng 1) -->
+                <div class="career-item p-3">
+                    <div class="section-box h-100" id="act-box">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="fs-5 fw-semibold text-gray-800">Hoạt động</h3>
+                            <i class="fas fa-boxes text-teal fs-4 opacity-50"></i>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end mb-2">
+                             <button class="btn btn-sm btn-outline-secondary toggle-btn" data-target="act-box-content">
+                                <i class="fas fa-caret-right icon-expand"></i>
+                            </button>
+                        </div>
+
+                        <!-- Nội dung chi tiết (Mặc định ẩn) -->
+                        <div class="view-more-content" id="act-box-content">
+                            <!-- FPT Edu Hackathon 2019 -->
+                            <div class="mb-4 border-bottom pb-3">
+                                <p class="fw-bold text-gray-700">FPT Edu Hackathon 2019</p>
+                                <p class="text-sm text-secondary my-1">03/2019 - 05/2019</p>
+                                <ul class="job-detail-list text-sm">
+                                    <li>Giải 3 bảng A</li>
+                                    <li>Đề tài: Trang web về phân loại rác thải.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Câu lạc bộ Z -->
+                            <div class="mb-4 border-bottom pb-3">
+                                <p class="fw-bold text-gray-700">Câu lạc bộ Z</p>
+                                <p class="text-sm text-secondary my-1">08/2018 - 08/2019</p>
+                                <ul class="job-detail-list text-sm">
+                                    <li>Trưởng ban chuyên môn</li>
+                                </ul>
+                            </div>
+
+                            <!-- Câu lạc bộ Z (Lần 2) -->
+                            <div class="mb-2">
+                                <p class="fw-bold text-gray-700">Câu lạc bộ Z</p>
+                                <p class="text-sm text-secondary my-1">08/2016</p>
+                                <ul class="job-detail-list text-sm">
+                                    <li>Hỗ trợ tổ chức tuần lễ văn hóa Việt Nam - Nhật Bản</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột 1: Sở thích (Hàng 2) -->
+                <div class="career-item p-3">
+                    <div class="section-box h-100" id="hobby-box">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="fs-5 fw-semibold text-gray-800">Sở thích</h3>
+                            <i class="fas fa-compass text-teal fs-4 opacity-50"></i>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end mb-2">
+                             <button class="btn btn-sm btn-outline-secondary toggle-btn" data-target="hobby-box-content">
+                                <i class="fas fa-caret-right icon-expand"></i>
+                            </button>
+                        </div>
+
+                        <!-- Nội dung chi tiết (Mặc định ẩn) -->
+                        <div class="view-more-content" id="hobby-box-content">
+                            <div class="d-flex flex-wrap justify-content-around text-center mt-4">
+                                <!-- Sở thích 1 -->
+                                <div class="w-25 d-flex flex-column align-items-center p-2">
+                                    <div class="hobby-icon-circle"><i class="fas fa-headphones"></i></div>
+                                    <p class="text-sm mt-2 text-secondary">Âm nhạc</p>
+                                </div>
+                                <!-- Sở thích 2 -->
+                                <div class="w-25 d-flex flex-column align-items-center p-2">
+                                    <div class="hobby-icon-circle"><i class="fas fa-route"></i></div>
+                                    <p class="text-sm mt-2 text-secondary">Du lịch</p>
+                                </div>
+                                <!-- Sở thích 3 -->
+                                <div class="w-25 d-flex flex-column align-items-center p-2">
+                                    <div class="hobby-icon-circle"><i class="fas fa-chess"></i></div>
+                                    <p class="text-sm mt-2 text-secondary">Chơi game</p>
+                                </div>
+                                <!-- Sở thích 4 -->
+                                <div class="w-25 d-flex flex-column align-items-center p-2">
+                                    <div class="hobby-icon-circle"><i class="fas fa-seedling"></i></div>
+                                    <p class="text-sm mt-2 text-secondary">Nấu ăn</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột 2: Ngôn ngữ (Hàng 2) -->
+                <div class="career-item p-3">
+                    <div class="section-box h-100" id="lang-box">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="fs-5 fw-semibold text-gray-800">Ngôn ngữ</h3>
+                            <i class="fas fa-microphone text-teal fs-4 opacity-50"></i>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end mb-2">
+                             <button class="btn btn-sm btn-outline-secondary toggle-btn" data-target="lang-box-content">
+                                <i class="fas fa-caret-right icon-expand"></i>
+                            </button>
+                        </div>
+
+                        <!-- Nội dung chi tiết (Mặc định ẩn) -->
+                        <div class="view-more-content" id="lang-box-content">
+                            <div class="space-y-3">
+                                <!-- Tiếng Anh -->
+                                <div>
+                                    <p class="fw-medium text-gray-700">English - IELTS 7.0</p>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 80%;"></div>
+                                    </div>
+                                </div>
+                                <!-- Tiếng Nhật -->
+                                <div>
+                                    <p class="fw-medium text-gray-700">Japanese - N3</p>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 60%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột 3: Kỹ năng (Hàng 2) -->
+                <div class="career-item p-3">
+                    <div class="section-box h-100" id="skill-box">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="fs-5 fw-semibold text-gray-800">Kỹ năng</h3>
+                            <i class="fas fa-cogs text-teal fs-4 opacity-50"></i>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end mb-2">
+                             <button class="btn btn-sm btn-outline-secondary toggle-btn" data-target="skill-box-content">
+                                <i class="fas fa-caret-right icon-expand"></i>
+                            </button>
+                        </div>
+
+                        <!-- Nội dung chi tiết (Mặc định ẩn) -->
+                        <div class="view-more-content" id="skill-box-content">
+                            <div class="space-y-3">
+                                <!-- HTML/CSS -->
+                                <div>
+                                    <p class="fw-medium text-gray-700">HTML/CSS: Fundamental</p>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 60%;"></div>
+                                    </div>
+                                </div>
+                                <!-- Javascript -->
+                                <div>
+                                    <p class="fw-medium text-gray-700">Javascript: Intermediate</p>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 80%;"></div>
+                                    </div>
+                                </div>
+                                <!-- NodeJS -->
+                                <div>
+                                    <p class="fw-medium text-gray-700">NodeJS: Intermediate</p>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 75%;"></div>
+                                    </div>
+                                </div>
+                                <!-- Bootstrap 5 -->
+                                <div>
+                                    <p class="fw-medium text-gray-700">Bootstrap 5: Fundamental</p>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 66%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN 3: CHỨNG CHỈ - GIẢI THƯỞNG - Tiêu chí 6 -->
+        <section id="certificate-section" class="section-box">
+            <h2 class="fs-3 fw-bold text-gray-800 mb-4">Chứng chỉ - Giải thưởng</h2>
+
+            <div class="row g-4">
+                <!-- Chứng chỉ 1: Chứng chỉ Thiết kế Database -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="d-flex align-items-center">
+                        <!-- ĐÃ CHÈN FILE Cert_DBI.png -->
+                        <img src="images/Cert_DBI.png"
+                             alt="Chứng chỉ Thiết kế Database"
+                             onerror="this.onerror=null;this.src='https://placehold.co/64x64/2d3748/ffffff?text=Cert1';"
+                             class="w-16 h-auto object-cover rounded me-3" style="width: 64px; height: auto;">
+                        <div>
+                            <p class="fw-bold text-teal mb-1">CHỨNG CHỈ THIẾT KẾ DATABASE</p>
+                            <p class="text-sm text-secondary mb-0">Chứng chỉ thuộc chương trình CCNĐ</p>
+                            <p class="text-xs text-secondary mb-0">FUNIX - GPA: 8.8</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chứng chỉ 2: Chứng chỉ Lập trình Cơ bản -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="d-flex align-items-center">
+                        <!-- ĐÃ CHÈN FILE Cert_PRF.png -->
+                        <img src="images/Cert_PRF.png"
+                             alt="Chứng chỉ Lập trình Cơ bản"
+                             onerror="this.onerror=null;this.src='https://placehold.co/64x64/2d3748/ffffff?text=Cert2';"
+                             class="w-16 h-auto object-cover rounded me-3" style="width: 64px; height: auto;">
+                        <div>
+                            <p class="fw-bold text-teal mb-1">CHỨNG CHỈ LẬP TRÌNH CƠ BẢN</p>
+                            <p class="text-sm text-secondary mb-0">Chứng chỉ thuộc chương trình CCNĐ</p>
+                            <p class="text-xs text-secondary mb-0">FUNIX - GPA: 8.9</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chứng chỉ 3: Chứng chỉ Lập trình Web -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="d-flex align-items-center">
+                        <!-- ĐÃ CHÈN FILE Cert_WEB.png -->
+                        <img src="images/Cert_WEB.png"
+                             alt="Chứng chỉ Lập trình Web"
+                             onerror="this.onerror=null;this.src='https://placehold.co/64x64/2d3748/ffffff?text=Cert3';"
+                             class="w-16 h-auto object-cover rounded me-3" style="width: 64px; height: auto;">
+                        <div>
+                            <p class="fw-bold text-teal mb-1">CHỨNG CHỈ LẬP TRÌNH WEB</p>
+                            <p class="text-sm text-secondary mb-0">Chứng chỉ thuộc chương trình CCNĐ</p>
+                            <p class="text-xs text-secondary mb-0">FUNIX - GPA: 8.8</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chứng chỉ 4 (ẢO) -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="d-flex align-items-center">
+                         <!-- ĐÃ CHÈN FILE Cert_WEB.png (dùng lại) -->
+                        <img src="Cert_WEB.png"
+                             alt="Chứng chỉ Mở rộng 4"
+                             onerror="this.onerror=null;this.src='https://placehold.co/64x64/2d3748/ffffff?text=Cert4';"
+                             class="w-16 h-auto object-cover rounded me-3" style="width: 64px; height: auto;">
+                        <div>
+                            <p class="fw-bold text-teal mb-1">CHỨNG CHỈ CLOUD COMPUTING</p>
+                            <p class="text-sm text-secondary mb-0">Chứng chỉ AWS Foundational</p>
+                            <p class="text-xs text-secondary mb-0">AWS Training - 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN 4: DỰ ÁN - Tiêu chí 7 -->
+        <section id="project-section" class="section-box">
+            <h2 class="fs-3 fw-bold text-gray-800 mb-4">Dự án</h2>
+
+            <div class="row g-4">
+                <!-- Dự án 1: CV Cá nhân -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="bg-white rounded-3 shadow overflow-hidden border border-gray-100 h-100">
+                        <!-- ĐÃ CHÈN FILE project_1.png -->
+                        <img src="images/project_1.png"
+                             alt="Dự án CV Cá nhân"
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x200/2d3748/ffffff?text=Project+1';"
+                             class="project-card-image">
+
+                        <div class="p-4">
+                            <h4 class="fs-5 fw-bold text-gray-800 mb-2 border-bottom pb-2">CV CÁ NHÂN</h4>
+
+                            <div class="d-flex align-items-center space-x-2 text-sm text-secondary mb-3">
+                                <span class="bg-warning text-white px-2 py-0.5 rounded-pill fw-medium text-xs">2021</span>
+                                <span><i class="fas fa-user text-teal me-1"></i> FUNIX</span>
+                                <span><i class="fas fa-lightbulb text-teal me-1"></i> Developer</span>
+                            </div>
+
+                            <!-- Mô tả dự án -->
+                            <div class="text-sm mb-3 row border-bottom pb-3">
+                                <div class="col-4 fw-medium text-gray-700">Mô tả:</div>
+                                <div class="col-8 text-secondary">Trang Web CV online. Gồm các thông tin cá nhân và những thông tin liên quan đến công việc như: kỹ năng, học vấn, kinh nghiệm...</div>
+                            </div>
+
+                            <!-- Nhiệm vụ -->
+                            <div class="text-sm mb-3 row border-bottom pb-3">
+                                <div class="col-4 fw-medium text-gray-700">Nhiệm vụ:</div>
+                                <div class="col-8 text-secondary">Phát triển code - Review code - Tối ưu code - Xử lý lỗi</div>
+                            </div>
+
+                            <!-- Công nghệ -->
+                            <div class="text-sm row">
+                                <div class="col-4 fw-medium text-gray-700">Công nghệ:</div>
+                                <div class="col-8">
+                                    <span class="badge bg-light text-dark me-1">HTML</span>
+                                    <span class="badge bg-light text-dark me-1">CSS</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Bổ sung Project Chapter cho các dự án (Nâng cao) -->
+                            <div class="mt-4">
+                                <a href="#" class="text-teal fw-medium text-decoration-none" data-bs-toggle="modal" data-bs-target="#projectModal1">
+                                    Xem chi tiết Project Chapter <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dự án 2: Trang web quản lý thú cưng -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="bg-white rounded-3 shadow overflow-hidden border border-gray-100 h-100">
+                        <!-- ĐÃ CHÈN FILE project_2.png -->
+                        <img src="images/project_2.png"
+                             alt="Dự án Trang web quản lý thú cưng"
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x200/2d3748/ffffff?text=Project+2';"
+                             class="project-card-image">
+
+                        <div class="p-4">
+                            <h4 class="fs-5 fw-bold text-gray-800 mb-2 border-bottom pb-2">TRANG WEB QUẢN LÝ THÚ CƯNG</h4>
+
+                            <div class="d-flex align-items-center space-x-2 text-sm text-secondary mb-3">
+                                <span class="bg-warning text-white px-2 py-0.5 rounded-pill fw-medium text-xs">2021</span>
+                                <span><i class="fas fa-user text-teal me-1"></i> FUNIX</span>
+                                <span><i class="fas fa-lightbulb text-teal me-1"></i> Developer</span>
+                            </div>
+
+                            <!-- Mô tả dự án -->
+                            <div class="text-sm mb-3 row border-bottom pb-3">
+                                <div class="col-4 fw-medium text-gray-700">Mô tả:</div>
+                                <div class="col-8 text-secondary">Ứng dụng giúp quản lý các thông tin của Thú cưng như: Cân nặng, giống, tình trạng tiêm chủng... Bao gồm các chức năng thêm/sửa/xóa.</div>
+                            </div>
+
+                            <!-- Nhiệm vụ -->
+                            <div class="text-sm mb-3 row border-bottom pb-3">
+                                <div class="col-4 fw-medium text-gray-700">Nhiệm vụ:</div>
+                                <div class="col-8 text-secondary">Phát triển code - Review code - Tối ưu code - Xử lý lỗi</div>
+                            </div>
+
+                            <!-- Công nghệ -->
+                            <div class="text-sm row">
+                                <div class="col-4 fw-medium text-gray-700">Công nghệ:</div>
+                                <div class="col-8">
+                                    <span class="badge bg-light text-dark me-1">HTML</span>
+                                    <span class="badge bg-light text-dark me-1">CSS</span>
+                                    <span class="badge bg-light text-dark me-1">Javascript</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Bổ sung Project Chapter cho các dự án (Nâng cao) -->
+                            <div class="mt-4">
+                                <a href="#" class="text-teal fw-medium text-decoration-none" data-bs-toggle="modal" data-bs-target="#projectModal2">
+                                    Xem chi tiết Project Chapter <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dự án 3: Trang web xem tin tức -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="bg-white rounded-3 shadow overflow-hidden border border-gray-100 h-100">
+                        <!-- ĐÃ CHÈN FILE project_3.png -->
+                        <img src="images/project_3.png"
+                             alt="Dự án Trang web xem tin tức"
+                             onerror="this.onerror=null;this.src='https://placehold.co/400x200/2d3748/ffffff?text=Project+3';"
+                             class="project-card-image">
+
+                        <div class="p-4">
+                            <h4 class="fs-5 fw-bold text-gray-800 mb-2 border-bottom pb-2">TRANG WEB XEM TIN TỨC</h4>
+
+                            <div class="d-flex align-items-center space-x-2 text-sm text-secondary mb-3">
+                                <span class="bg-warning text-white px-2 py-0.5 rounded-pill fw-medium text-xs">2021</span>
+                                <span><i class="fas fa-user text-teal me-1"></i> FUNIX</span>
+                                <span><i class="fas fa-lightbulb text-teal me-1"></i> Developer</span>
+                            </div>
+
+                            <!-- Mô tả dự án -->
+                            <div class="text-sm mb-3 row border-bottom pb-3">
+                                <div class="col-4 fw-medium text-gray-700">Mô tả:</div>
+                                <div class="col-8 text-secondary">Trang Web xem tin tức nhiều nguồn khác nhau, người dùng có thể tìm kiếm các tin tức dựa theo các từ khóa.</div>
+                            </div>
+
+                            <!-- Nhiệm vụ -->
+                            <div class="text-sm mb-3 row border-bottom pb-3">
+                                <div class="col-4 fw-medium text-gray-700">Nhiệm vụ:</div>
+                                <div class="col-8 text-secondary">Phát triển code - Review code - Tối ưu code - Xử lý lỗi</div>
+                            </div>
+
+                            <!-- Công nghệ -->
+                            <div class="text-sm row">
+                                <div class="col-4 fw-medium text-gray-700">Công nghệ:</div>
+                                <div class="col-8">
+                                    <span class="badge bg-light text-dark me-1">HTML</span>
+                                    <span class="badge bg-light text-dark me-1">CSS</span>
+                                    <span class="badge bg-light text-dark me-1">Javascript</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Bổ sung Project Chapter cho các dự án (Nâng cao) -->
+                            <div class="mt-4">
+                                <a href="#" class="text-teal fw-medium text-decoration-none" data-bs-toggle="modal" data-bs-target="#projectModal3">
+                                    Xem chi tiết Project Chapter <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Project Chapter (Nâng cao) -->
+    <div class="modal fade" id="projectModal1" tabindex="-1" aria-labelledby="projectModal1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-teal text-white">
+                    <h5 class="modal-title" id="projectModal1Label">Project Chapter: CV CÁ NHÂN</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Mục tiêu dự án</h6>
+                    <p>Xây dựng một trang CV cá nhân trực tuyến, hiện đại và tối ưu hóa cho hiển thị trên nhiều thiết bị (responsive).</p>
+                    
+                    <h6>2. Nhiệm vụ và Vai trò</h6>
+                    <p>Thực hiện thiết kế giao diện (UI/UX cơ bản), code giao diện bằng HTML/CSS, và đảm bảo tính năng ẩn/hiện thông tin nghề nghiệp bằng JavaScript.</p>
+                    
+                    <h6>3. Công nghệ và Kỹ thuật</h6>
+                    <ul>
+                        <li>**Front-end:** HTML5, CSS3, Bootstrap 5.0 (cho responsive layout).</li>
+                        <li>**Ngôn ngữ:** JavaScript (cho các tính năng tương tác).</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="projectModal2" tabindex="-1" aria-labelledby="projectModal2Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-teal text-white">
+                    <h5 class="modal-title" id="projectModal2Label">Project Chapter: TRANG WEB QUẢN LÝ THÚ CƯNG</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Mục tiêu dự án</h6>
+                    <p>Phát triển một giao diện người dùng (UI) cho hệ thống quản lý dữ liệu thú cưng, bao gồm các chức năng CRUD (Create, Read, Update, Delete) cơ bản.</p>
+                    
+                    <h6>2. Nhiệm vụ và Vai trò</h6>
+                    <p>Xây dựng các form nhập liệu, bảng hiển thị dữ liệu và logic JavaScript để mô phỏng việc thêm, sửa, xóa dữ liệu thú cưng trong bộ nhớ trình duyệt.</p>
+                    
+                    <h6>3. Công nghệ và Kỹ thuật</h6>
+                    <ul>
+                        <li>**Front-end:** HTML5, CSS3, JavaScript (DOM manipulation, Local Storage).</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="projectModal3" tabindex="-1" aria-labelledby="projectModal3Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-teal text-white">
+                    <h5 class="modal-title" id="projectModal3Label">Project Chapter: TRANG WEB XEM TIN TỨC</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Mục tiêu dự án</h6>
+                    <p>Tạo một giao diện trang tin tức tổng hợp, có khả năng lọc và tìm kiếm bài viết dựa trên từ khóa, mô phỏng việc lấy dữ liệu từ nhiều nguồn khác nhau.</p>
+                    
+                    <h6>2. Nhiệm vụ và Vai trò</h6>
+                    <p>Thiết kế layout dạng báo chí, thực hiện chức năng tìm kiếm và hiển thị danh sách tin tức giả lập (mock data) bằng JavaScript.</p>
+                    
+                    <h6>3. Công nghệ và Kỹ thuật</h6>
+                    <ul>
+                        <li>**Front-end:** HTML5, CSS3, JavaScript (Filter, Search logic).</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- PHẦN FOOTER (LIÊN HỆ) - Tiêu chí 8 -->
+    <footer class="bg-white py-4 shadow-top mt-5">
+        <div class="container d-flex justify-content-center space-x-4 text-secondary">
+            <!-- Footer Item 1: Facebook -->
+            <a href="#" class="d-flex align-items-center text-decoration-none text-secondary hover-text-primary me-4">
+                <i class="fab fa-facebook-f fs-5 me-2"></i>
+                <span class="text-sm fw-medium d-none d-md-inline">Facebook</span>
+            </a>
+            <!-- Footer Item 2: Linkedin -->
+            <a href="#" class="d-flex align-items-center text-decoration-none text-secondary hover-text-primary me-4">
+                <i class="fab fa-linkedin-in fs-5 me-2"></i>
+                <span class="text-sm fw-medium d-none d-md-inline">Linkedin</span>
+            </a>
+            <!-- Footer Item 3: Github -->
+            <a href="#" class="d-flex align-items-center text-decoration-none text-secondary hover-text-dark">
+                <i class="fab fa-github fs-5 me-2"></i>
+                <span class="text-sm fw-medium d-none d-md-inline">Github</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Tải Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <!-- CODE JavaScript cho các chức năng tương tác (Tiêu chí 9, 10) -->
+    <script>
+        // Hàm kiểm tra định dạng email
+        function isValidEmail(email) {
+            // Biểu thức chính quy đơn giản để kiểm tra định dạng email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // 9. CHỨC NĂNG ẨN THÔNG TIN CÁ NHÂN (Tiêu chí 9)
+        document.getElementById('email-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Ngăn chặn form submit
+            
+            const emailInput = document.getElementById('email-input');
+            const emailError = document.getElementById('email-error');
+            const personalInfoDetails = document.getElementById('personal-info-details');
+            const contactFormContainer = document.getElementById('contact-form-container');
+            
+            // Xóa thông báo lỗi cũ
+            emailError.style.display = 'none';
+
+            if (isValidEmail(emailInput.value)) {
+                // Email hợp lệ: Ẩn form, hiện thông tin
+                contactFormContainer.classList.remove('show');
+                personalInfoDetails.classList.add('show');
+            } else {
+                // Email không hợp lệ: Hiện thông báo lỗi
+                emailError.style.display = 'block';
+            }
+        });
+
+
+        // 10. CHỨC NĂNG ẨN / HIỆN THÔNG TIN NGHỀ NGHIỆP (Tiêu chí 10)
+        // Lắng nghe sự kiện click trên tất cả các nút có class 'toggle-btn'
+        document.querySelectorAll('.toggle-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Lấy ID của nội dung cần ẩn/hiện từ data-target
+                const targetId = this.getAttribute('data-target');
+                const targetContent = document.getElementById(targetId);
+                
+                // Lấy container cha để thêm class 'expanded'
+                const parentBox = this.closest('.section-box');
+
+                if (targetContent && parentBox) {
+                    // Chuyển đổi trạng thái hiển thị
+                    parentBox.classList.toggle('expanded');
+
+                    // Thay đổi icon từ > thành v hoặc ngược lại
+                    const icon = this.querySelector('.icon-expand');
+                    if (parentBox.classList.contains('expanded')) {
+                        icon.classList.remove('fa-caret-right');
+                        icon.classList.add('fa-caret-down');
+                        // Nếu đang mở, set lại nội dung nút
+                        this.innerHTML = '<i class="fas fa-caret-down icon-expand"></i> Hide';
+                    } else {
+                        icon.classList.remove('fa-caret-down');
+                        icon.classList.add('fa-caret-right');
+                        // Nếu đang đóng, set lại nội dung nút
+                        this.innerHTML = '<i class="fas fa-caret-right icon-expand"></i> View More';
+                    }
+                }
+            });
+        });
+        
+        // Mặc định ẩn nội dung chi tiết và set nội dung nút ban đầu
+        document.querySelectorAll('.view-more-content').forEach(content => {
+            const parentBox = content.closest('.section-box');
+            if (parentBox) {
+                // Thêm class expanded mặc định cho Kinh nghiệm để bắt đầu mở
+                if (parentBox.id === 'exp-box') {
+                    parentBox.classList.add('expanded');
+                } else {
+                    // Các box khác mặc định đóng
+                    const toggleBtn = parentBox.querySelector('.toggle-btn');
+                    if (toggleBtn) {
+                        toggleBtn.innerHTML = '<i class="fas fa-caret-right icon-expand"></i> View More';
+                    }
+                }
+            }
+        });
+        
+        // Cần phải chạy lại logic thiết lập ban đầu sau khi DOM đã sẵn sàng
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.view-more-content').forEach(content => {
+                const parentBox = content.closest('.section-box');
+                const toggleBtn = parentBox.querySelector('.toggle-btn');
+
+                // Nếu box không có class 'expanded' (mặc định đóng)
+                if (parentBox && !parentBox.classList.contains('expanded')) {
+                    content.style.display = 'none';
+                }
+                
+                // Cập nhật text nút cho box Kinh nghiệm (mặc định mở)
+                if (parentBox.id === 'exp-box' && toggleBtn) {
+                     toggleBtn.innerHTML = '<i class="fas fa-caret-down icon-expand"></i> Hide';
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
